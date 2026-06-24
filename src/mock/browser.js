@@ -50,8 +50,10 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
-    const match = /^https?:\/\/(?:lettergame|vrp|nui-fallback)\/(.+)$/.exec(url);
+    const url = typeof input === "string" ? input : (input?.url ?? "");
+    const match = /^https?:\/\/(?:lettergame|vrp|nui-fallback)\/(.+)$/.exec(
+      url,
+    );
     if (!match) return realFetch(input, init);
 
     const method = match[1];
@@ -95,8 +97,12 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.nui = {
     send,
-    open: (totalTime = 30, title = "Terminal", description = "Pressione a tecla no momento certo", speed = 10) =>
-      send("Open", [totalTime, title, description, speed]),
+    open: (
+      totalTime = 30,
+      title = "Terminal",
+      description = "Pressione a tecla no momento certo",
+      speed = 10,
+    ) => send("Open", [totalTime, title, description, speed]),
     close: () => send("Close"),
   };
 

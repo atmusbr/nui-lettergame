@@ -13,7 +13,14 @@ import Lock from "@icons/Lock.vue";
 const audioCache = {};
 const state = ref("idle");
 let interval = null;
-const types = ["letters", "numbers", "alphanumeric", "alphanumeric", "numbers", "letters"];
+const types = [
+  "letters",
+  "numbers",
+  "alphanumeric",
+  "alphanumeric",
+  "numbers",
+  "letters",
+];
 const display = ref(false);
 const title = ref("");
 const description = ref("");
@@ -77,7 +84,8 @@ const handleSuccess = (letter) => {
 const handleFailed = () => {
   playAudio("failed.mp3");
   results.value.push("failed");
-  if (results.value.filter((e) => e === "failed").length >= 2) handleFailure(1500);
+  if (results.value.filter((e) => e === "failed").length >= 2)
+    handleFailure(1500);
 };
 const formatTime = (e) => {
   if (typeof e !== "number" || e < 0) return "00:00";
@@ -123,7 +131,10 @@ onMounted(() => {
 <template>
   <div class="size-full flex items-center justify-center">
     <Transition name="fade">
-      <div v-if="display" class="absolute -z-[1] top-0 left-0 size-full bg-default"></div>
+      <div
+        v-if="display"
+        class="absolute -z-[1] top-0 left-0 size-full bg-default"
+      ></div>
     </Transition>
     <Transition name="zoom">
       <div v-if="display" class="w-[55rem] space-y-2">
@@ -139,7 +150,12 @@ onMounted(() => {
         >
           <div class="relative z-10 space-y-4 flex-1">
             <div class="flex items-center gap-4 pl-2">
-              <Game :class="['size-7 min-w-7', theme.grayscale ? 'text-white/30' : 'text-main']" />
+              <Game
+                :class="[
+                  'size-7 min-w-7',
+                  theme.grayscale ? 'text-white/30' : 'text-main',
+                ]"
+              />
               <div class="">
                 <p class="font-bold text-lg">{{ title }}</p>
                 <p class="text-sm text-white/50">{{ description }}</p>
@@ -173,14 +189,19 @@ onMounted(() => {
                 :stroke-width="4"
               />
               <circle
-                :class="['transition-all', theme.grayscale ? 'stroke-white' : 'stroke-main']"
+                :class="[
+                  'transition-all',
+                  theme.grayscale ? 'stroke-white' : 'stroke-main',
+                ]"
                 :r="38"
                 :cx="40"
                 :cy="40"
                 fill="transparent"
                 :stroke-width="4"
                 :stroke-dasharray="`${circumference}px`"
-                :stroke-dashoffset="circumference * ((100 - progress) / 100) + 'px'"
+                :stroke-dashoffset="
+                  circumference * ((100 - progress) / 100) + 'px'
+                "
                 :style="{ transition: '150ms' }"
               />
             </svg>

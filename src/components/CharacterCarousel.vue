@@ -64,15 +64,27 @@ const updateBounds = () => {
   if (props.move && !stopped.value) {
     if (selector.value) {
       const r = selector.value.getBoundingClientRect();
-      selectorBounds.value = { left: r.left, right: r.right, center: r.left + r.width / 2 };
+      selectorBounds.value = {
+        left: r.left,
+        right: r.right,
+        center: r.left + r.width / 2,
+      };
     }
     if (cell1.value) {
       const r = cell1.value.getBoundingClientRect();
-      bounds1.value = { left: r.left, right: r.right, center: r.left + r.width / 2 };
+      bounds1.value = {
+        left: r.left,
+        right: r.right,
+        center: r.left + r.width / 2,
+      };
     }
     if (cell2.value) {
       const r = cell2.value.getBoundingClientRect();
-      bounds2.value = { left: r.left, right: r.right, center: r.left + r.width / 2 };
+      bounds2.value = {
+        left: r.left,
+        right: r.right,
+        center: r.left + r.width / 2,
+      };
     }
   }
 };
@@ -87,7 +99,8 @@ let pool = "";
 if (props.type === "letters") pool = LETTERS;
 else if (props.type === "numbers") pool = NUMBERS;
 else if (props.type === "alphanumeric") pool = LETTERS + NUMBERS;
-else throw new Error("Tipo inválido. Use 'letters', 'numbers' ou 'alphanumeric'.");
+else
+  throw new Error("Tipo inválido. Use 'letters', 'numbers' ou 'alphanumeric'.");
 
 function generate() {
   const idx = Math.floor(14 * Math.random()),
@@ -151,10 +164,37 @@ const setCellRef = (el, copy, i) => {
 const onKeydown = (e) => {
   if (!props.move || stopped.value) return;
   [
-    "Shift", "Control", "Alt", "Meta", "CapsLock", "Tab", "Escape", "Enter",
-    "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown",
-    "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
-    "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",
+    "Shift",
+    "Control",
+    "Alt",
+    "Meta",
+    "CapsLock",
+    "Tab",
+    "Escape",
+    "Enter",
+    "Backspace",
+    "Delete",
+    "Insert",
+    "Home",
+    "End",
+    "PageUp",
+    "PageDown",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
   ].includes(e.key) ||
     (e.key.length === 1 &&
       (pool.includes(e.key.toUpperCase()) || pool.includes(e.key)) &&
@@ -180,8 +220,7 @@ onMounted(async () => {
   selectorBounds.value = { left: 0, right: 0, center: 0 };
   tracking.value = false;
   await waitAndMeasure();
-  props.move &&
-    (await new Promise((r) => setTimeout(r, 200)), await start());
+  props.move && (await new Promise((r) => setTimeout(r, 200)), await start());
 });
 onUnmounted(() => {
   stop();
@@ -214,7 +253,10 @@ onUnmounted(() => {
       <div
         v-for="copy in 3"
         :key="copy"
-        :class="['absolute top-0 left-0 h-full', { 'animate-move': move && !stopped }]"
+        :class="[
+          'absolute top-0 left-0 h-full',
+          { 'animate-move': move && !stopped },
+        ]"
         :style="{
           animationDuration: `${speed}s`,
           transform: stopped ? `translateX(${stopOffset}px)` : undefined,
@@ -224,7 +266,11 @@ onUnmounted(() => {
         <div
           :class="[
             'h-full flex items-center',
-            copy === 2 ? 'translate-x-full' : copy === 3 ? '-translate-x-full' : '',
+            copy === 2
+              ? 'translate-x-full'
+              : copy === 3
+                ? '-translate-x-full'
+                : '',
           ]"
         >
           <div
